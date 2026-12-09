@@ -15,7 +15,7 @@ public class Health : MonoBehaviour
         CurrentHealth = _maxHealth;
     }
 
-    public void takeDamage(float amount)
+    public void TakeDamage(float amount)
     {
         if (IsDead || amount <= 0f) {
             return;

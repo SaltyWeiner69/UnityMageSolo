@@ -1192,6 +1192,7 @@ GameObject:
   - component: {fileID: 2019333155}
   - component: {fileID: 2019333154}
   - component: {fileID: 2019333158}
+  - component: {fileID: 2019333159}
   m_Layer: 0
   m_Name: TrainingDummy
   m_TagString: Untagged
@@ -1307,6 +1308,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   _maxHealth: 30
+--- !u!114 &2019333159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019333153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c2b6d1da96f2d4bbd6849f6c11af8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DummyVisuals
+  _health: {fileID: 2019333158}
+  _renderer: {fileID: 2019333155}
 --- !u!1 &2145020961
 GameObject:
   m_ObjectHideFlags: 0
