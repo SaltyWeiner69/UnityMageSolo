@@ -1040,6 +1040,7 @@ GameObject:
   - component: {fileID: 1320753928}
   - component: {fileID: 1320753927}
   - component: {fileID: 1320753930}
+  - component: {fileID: 1320753931}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1145,6 +1146,22 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1320753931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1320753925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 888768bac17191b479c838a830520381, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  _moveSpeed: 5
+  _gravity: -20
+  _cameraTransform: {fileID: 330585546}
+  _lookSensitivity: 0.1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
