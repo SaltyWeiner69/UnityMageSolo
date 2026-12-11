@@ -1,0 +1,53 @@
+using UnityEngine;
+using UnityEngine.AI;
+[RequireComponent(typeof(NavMeshAgent))]
+
+public class EnemyChase : MonoBehaviour
+{
+    private NavMeshAgent _agent;
+    private Health _health;
+    [SerializeField] private Transform _target;
+    [SerializeField] private float _repathInterval = 0.25f;
+    private float _repathTimer;
+
+    public void SetTarget(Transform target)
+    {
+        _target = target;
+        _repathTimer = 0f;
+    }
+
+    private void Awake()
+    {
+        _agent = GetComponent<NavMeshAgent>();
+        _health = GetComponent<Health>();
+    }
+
+    private void HandleDied()
+    {
+        _agent.isStopped = true;
+        enabled = false;
+    }
+    private void OnEnable()
+    {
+        _health.Died += HandleDied;
+    }
+
+    private void OnDisable()
+    {
+        _health.Died -= HandleDied;
+    }
+
+    void Update()
+    {
+        if (_target == null)
+        {
+            return;
+        }
+        _repathTimer -= Time.deltaTime;
+        if (_repathTimer <= 0)
+        {
+            _agent.SetDestination(_target.position);
+            _repathTimer = _repathInterval;
+        }
+    }
+}
