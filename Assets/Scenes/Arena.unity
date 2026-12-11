@@ -1070,6 +1070,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1883665568830759901, guid: 54ce39aa007562c44bf60bd7ab421753, type: 3}
+      propertyPath: _targetHealth
+      value: 
+      objectReference: {fileID: 1320753933}
     - target: {fileID: 697057846929896032, guid: 54ce39aa007562c44bf60bd7ab421753, type: 3}
       propertyPath: m_Name
       value: Enemy
@@ -1137,6 +1141,7 @@ GameObject:
   - component: {fileID: 1320753930}
   - component: {fileID: 1320753931}
   - component: {fileID: 1320753932}
+  - component: {fileID: 1320753933}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1273,6 +1278,19 @@ MonoBehaviour:
   _boltPrefab: {fileID: 8768566809337945140, guid: 2f21787a82fe7084bae13e0a163a00d9, type: 3}
   _firePoint: {fileID: 2145020962}
   _cooldown: 0.4
+--- !u!114 &1320753933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1320753925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef5805de0155aeb43badc1627e696657, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  _maxHealth: 100
 --- !u!1 &2019333153
 GameObject:
   m_ObjectHideFlags: 0

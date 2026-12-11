@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5999464377176167816}
   - component: {fileID: 4330571925705210111}
   - component: {fileID: 4243878771755645761}
+  - component: {fileID: -1883665568830759901}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -185,3 +186,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChase
   _target: {fileID: 0}
   _repathInterval: 0.25
+--- !u!114 &-1883665568830759901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697057846929896032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1105c3f469ced044fa478ca2be11a45b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  _damage: 10
+  _attackRange: 1.5
+  _attackCooldown: 1
+  _targetHealth: {fileID: 0}
