@@ -16,12 +16,11 @@ public class CoinWallet : MonoBehaviour
         }
         Coins += amount;
         CoinsChanged?.Invoke(Coins);
-        Debug.Log($"Coins: {Coins}"); // TEMPORARY
     }
 
     public bool TrySpend(int amount)
     {
-        if (Coins < amount)
+        if (amount <= 0 || Coins < amount)
         {
             return false;
         }
