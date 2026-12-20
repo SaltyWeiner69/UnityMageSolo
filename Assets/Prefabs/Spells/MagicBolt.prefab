@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2639046269010754969}
   - component: {fileID: 3877431426282976649}
   - component: {fileID: 8768566809337945140}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: MagicBolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -155,3 +155,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpellProjectile
   _speed: 25
   _lifetime: 3
+  _damage: 10
