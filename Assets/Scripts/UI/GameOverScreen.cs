@@ -6,6 +6,12 @@ public class GameOverScreen : MonoBehaviour
     [SerializeField] private Health _playerHealth;
     [SerializeField] private GameObject _panel;
     [SerializeField] private GameObject _crosshair;
+    [SerializeField] private string _mainMenuSceneName = "MainMenu";
+
+    public void GoToMainMenu()
+    {
+        SceneManager.LoadScene(_mainMenuSceneName);
+    }
 
     private void HandlePlayerDied()
     {
