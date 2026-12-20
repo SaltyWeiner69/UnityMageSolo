@@ -5,10 +5,12 @@ public class GameOverScreen : MonoBehaviour
 {
     [SerializeField] private Health _playerHealth;
     [SerializeField] private GameObject _panel;
+    [SerializeField] private GameObject _crosshair;
 
     private void HandlePlayerDied()
     {
         _panel.SetActive(true);
+        _crosshair.gameObject.SetActive(false);
     }
 
     private void OnEnable()
@@ -24,16 +26,5 @@ public class GameOverScreen : MonoBehaviour
     public void Restart()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
