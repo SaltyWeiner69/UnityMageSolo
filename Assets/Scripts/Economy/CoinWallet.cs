@@ -7,6 +7,12 @@ public class CoinWallet : MonoBehaviour
     [SerializeField] int _coinsPerWave = 1;
     public int Coins { get; private set; }
     public event Action<int> CoinsChanged;
+    private void SaveCoins()
+    {
+        SaveData data = SaveSystem.Load();
+        data.Coins = Coins;
+        SaveSystem.Save(data);
+    }
 
     public void Add(int amount)
     {
@@ -16,6 +22,7 @@ public class CoinWallet : MonoBehaviour
         }
         Coins += amount;
         CoinsChanged?.Invoke(Coins);
+        SaveCoins();
     }
 
     public bool TrySpend(int amount)
@@ -26,6 +33,7 @@ public class CoinWallet : MonoBehaviour
         }
         Coins -= amount;
         CoinsChanged?.Invoke(Coins);
+        SaveCoins();
         return true;
     }
 
@@ -34,13 +42,24 @@ public class CoinWallet : MonoBehaviour
         Add(_coinsPerWave);
     }
 
+    private void Awake()
+    {
+        Coins = SaveSystem.Load().Coins;
+    }
+
     private void OnEnable()
     {
-        _waveManager.WaveCleared += OnWaveCleared;
+        if (_waveManager != null)
+        {
+            _waveManager.WaveCleared += OnWaveCleared;
+        }
     }
 
     private void OnDisable()
     {
-        _waveManager.WaveCleared -= OnWaveCleared;
+        if (_waveManager != null)
+        {
+            _waveManager.WaveCleared -= OnWaveCleared;
+        }
     }
 }

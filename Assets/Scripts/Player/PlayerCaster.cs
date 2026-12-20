@@ -2,9 +2,8 @@ using UnityEngine;
 
 public class PlayerCaster : MonoBehaviour
 {
-    [SerializeField] private SpellProjectile _boltPrefab;
+    [SerializeField] private SpellData _currentSpell;
     [SerializeField] private Transform _firePoint;
-    [SerializeField] private float _cooldown = 0.4f;
     [SerializeField] private Transform _cameraTransform;
     [SerializeField] private float _maxAimDistance = 100f;
     private InputSystem_Actions _actions;
@@ -40,8 +39,8 @@ public class PlayerCaster : MonoBehaviour
             }
             Quaternion aimRotation = Quaternion.LookRotation(aimPoint - _firePoint.position);
 
-            Instantiate(_boltPrefab, _firePoint.position, aimRotation);
-            _nextCastTime = Time.time + _cooldown;
+            Instantiate(_currentSpell.Prefab, _firePoint.position, aimRotation);
+            _nextCastTime = Time.time + _currentSpell.Cooldown;
         }
     }
 }

@@ -1,0 +1,18 @@
+using UnityEngine;
+
+public class ExplodingProjectile : SpellProjectile
+{
+    [SerializeField] private float _radius = 3f;
+    [SerializeField] private LayerMask _damageMask;
+    protected override void OnImpact(Collider other)
+    {
+        Collider[] hits = Physics.OverlapSphere(transform.position, _radius, _damageMask, QueryTriggerInteraction.Ignore);
+        foreach (Collider hit in hits)
+        {
+            if (hit.TryGetComponent(out Health health))
+            {
+                health.TakeDamage(_damage);
+            }
+        }
+    }
+}
