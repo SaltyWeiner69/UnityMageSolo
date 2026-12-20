@@ -10,6 +10,8 @@ public class PlayerMovement : MonoBehaviour
     private float _verticalVelocity;
     [SerializeField] private Transform _cameraTransform;
     [SerializeField] private float _lookSensitivity = 0.1f;
+    [SerializeField] private float _jumpHeight = 1.2f;
+
     private float _pitch;
     void Awake()
     {
@@ -52,6 +54,9 @@ public class PlayerMovement : MonoBehaviour
             _verticalVelocity = -2f;
         else
             _verticalVelocity += _gravity * Time.deltaTime;
+
+        if (_controller.isGrounded && _actions.Player.Jump.WasPressedThisFrame())
+            _verticalVelocity = Mathf.Sqrt(_jumpHeight * -2f * _gravity);
 
         Vector3 velocity = move * _moveSpeed;
         velocity.y = _verticalVelocity;
