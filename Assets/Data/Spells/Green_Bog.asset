@@ -15,5 +15,5 @@ MonoBehaviour:
   <Id>k__BackingField: green_bog
   <DisplayName>k__BackingField: Green Bog
   <Price>k__BackingField: 4
-  <Cooldown>k__BackingField: 0.7
+  <Cooldown>k__BackingField: 0.35
   <Prefab>k__BackingField: {fileID: 332748951389729240, guid: b699c8dc235865540b8a0a8086fcd9a8, type: 3}

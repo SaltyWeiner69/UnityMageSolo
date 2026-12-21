@@ -1309,8 +1309,8 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0}
-        key1: {r: 1, g: 1, b: 1, a: 1}
-        key2: {r: 0, g: 0, b: 0, a: 1}
+        key1: {r: 1, g: 1, b: 1, a: 0.5686275}
+        key2: {r: 0, g: 0, b: 0, a: 0.48235294}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -1325,8 +1325,8 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 8481
-        atime2: 55319
+        atime1: 8288
+        atime2: 54548
         atime3: 65535
         atime4: 0
         atime5: 0
@@ -4884,7 +4884,7 @@ MonoBehaviour:
   _radius: 3
   _lifetime: 4
   _tickInterval: 0.25
-  _tickDamage: 2
+  _tickDamage: 1.5
   _poisonDuration: 2
   _enemyMask:
     serializedVersion: 2
