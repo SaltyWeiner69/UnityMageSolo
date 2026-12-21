@@ -1,24 +1,26 @@
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
-using System.Runtime.CompilerServices;
-using Unity.VisualScripting;
+using System;
 
 public class PlayerCaster : MonoBehaviour
 {
     [SerializeField] private SpellInventory _inventory;
     private int _index;
     public SpellData CurrentSpell { get; private set; }
-
+    public event Action<SpellData> SelectedChanged;
     [SerializeField] private Transform _firePoint;
     [SerializeField] private Transform _cameraTransform;
     [SerializeField] private float _maxAimDistance = 100f;
     private InputSystem_Actions _actions;
     private float _nextCastTime;
+    private float _cooldownDuration;
+
 
     private void Awake()
     {
         _actions = new InputSystem_Actions();
+        _inventory.OwnedChanged += OnOwnedChanged;
     }
 
     private void OnEnable()
@@ -34,7 +36,10 @@ public class PlayerCaster : MonoBehaviour
     private void OnDestroy()
     {
         _actions.Dispose();
+        _inventory.OwnedChanged -= OnOwnedChanged;
     }
+
+    public float CooldownProgress => _cooldownDuration <= 0f ? 1f : Mathf.Clamp01(1f - (_nextCastTime - Time.time) / _cooldownDuration);
 
     void Update()
     {
@@ -57,9 +62,14 @@ public class PlayerCaster : MonoBehaviour
 
             Instantiate(CurrentSpell.Prefab, _firePoint.position, aimRotation);
             _nextCastTime = Time.time + CurrentSpell.Cooldown;
+            _cooldownDuration = CurrentSpell.Cooldown;
         }
     }
 
+    private void OnOwnedChanged()
+    {
+        _index = _inventory.GetHotbar().IndexOf(CurrentSpell);
+    }
     private void Select(int index)
     {
         List<SpellData> hotbar = _inventory.GetHotbar();
@@ -69,6 +79,7 @@ public class PlayerCaster : MonoBehaviour
         }
         _index = index;
         CurrentSpell = hotbar[index];
+        SelectedChanged?.Invoke(CurrentSpell);
     }
     private void Start()
     {
