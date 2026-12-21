@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a7e7df0d12f252438a0373b9325bbf1, type: 3}
+  m_Name: Freeze_Spray
+  m_EditorClassIdentifier: Assembly-CSharp::SpellData
+  <Id>k__BackingField: freeze_spray
+  <DisplayName>k__BackingField: Freeze Spray
+  <Price>k__BackingField: 4
+  <Cooldown>k__BackingField: 0.08
+  <Prefab>k__BackingField: {fileID: 7577556845298321211, guid: 048a4f11cafc7de40946bda63bc3d214, type: 3}

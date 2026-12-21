@@ -4,6 +4,8 @@ using UnityEngine.AI;
 
 public class EnemyChase : MonoBehaviour
 {
+    private FreezeStatus _freeze;
+    private float _baseSpeed;
     private NavMeshAgent _agent;
     private Health _health;
     [SerializeField] private Transform _target;
@@ -18,7 +20,9 @@ public class EnemyChase : MonoBehaviour
 
     private void Awake()
     {
+        _freeze = GetComponent<FreezeStatus>();
         _agent = GetComponent<NavMeshAgent>();
+        _baseSpeed = _agent.speed;
         _health = GetComponent<Health>();
     }
 
@@ -39,6 +43,11 @@ public class EnemyChase : MonoBehaviour
 
     void Update()
     {
+        if (_freeze != null)
+        {
+            _agent.speed = _baseSpeed * _freeze.SpeedMultiplier;
+            if (_freeze.IsFrozen) _agent.velocity = Vector3.zero;
+        }
         if (_target == null)
         {
             return;

@@ -8,6 +8,8 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] private Health _targetHealth;
     private Health _health;
     private float _cooldownTimer;
+    private FreezeStatus _freeze;
+
     public void SetTarget(Health targetHealth)
     {
         _targetHealth = targetHealth;
@@ -16,6 +18,7 @@ public class EnemyAttack : MonoBehaviour
     private void Awake()
     {
         _health = GetComponent<Health>();
+        _freeze = GetComponent<FreezeStatus>();
     }
 
     private void HandleDied()
@@ -35,6 +38,10 @@ public class EnemyAttack : MonoBehaviour
 
     void Update()
     {
+        if (_freeze != null && _freeze.IsFrozen)
+        {
+            return;
+        }
         if (_targetHealth == null || _targetHealth.IsDead)
         {
             return;
