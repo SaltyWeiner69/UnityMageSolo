@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 4243878771755645761}
   - component: {fileID: -1883665568830759901}
   - component: {fileID: -5723827270142138090}
+  - component: {fileID: 4227691920252902612}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Untagged
@@ -151,6 +152,8 @@ MonoBehaviour:
   _deadColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _flashDuration: 0.1
   _destroyDelay: 1
+  _poison: {fileID: 4227691920252902612}
+  _poisonColor: {r: 0.3, g: 0.9, b: 0.3, a: 1}
 --- !u!195 &4330571925705210111
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -217,3 +220,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCorpse
   _health: {fileID: 6765871787394740872}
   _collider: {fileID: 2655590020000157993}
+--- !u!114 &4227691920252902612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697057846929896032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8410a1700953779419795b4a2aa6eeda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoisonStatus
+  _health: {fileID: 6765871787394740872}

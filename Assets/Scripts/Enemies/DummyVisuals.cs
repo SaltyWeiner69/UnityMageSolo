@@ -8,11 +8,24 @@ public class DummyVisuals : MonoBehaviour
     [SerializeField] Color _deadColor = Color.gray;
     [SerializeField] float _flashDuration = 0.1f;
     [SerializeField] float _destroyDelay = 1f;
+    [SerializeField] private PoisonStatus _poison;
+    [SerializeField] private Color _poisonFlashColor = new Color(0.6f, 1f, 0.2f);
 
     private Color _baseColor;
     private float _flashEndTime;
     private bool _flashing;
 
+    private void OnPoisonTicked()
+    {
+        if (_health.IsDead)
+        {
+            return;
+        }
+        else
+        {
+            _renderer.material.color = _poisonFlashColor;
+        }
+    }
     private void Awake()
     {
         _baseColor = _renderer.material.color;
@@ -22,11 +35,20 @@ public class DummyVisuals : MonoBehaviour
     {
         _health.Damaged += OnDamaged;
         _health.Died += OnDied;
+        if (_poison != null)
+        {
+            _poison.Ticked += OnPoisonTicked;
+        }
     }
+
     private void OnDisable()
     {
         _health.Damaged -= OnDamaged;
         _health.Died -= OnDied;
+        if (_poison != null)
+        {
+            _poison.Ticked -= OnPoisonTicked;
+        }
     }
 
     private void OnDamaged(float amount)

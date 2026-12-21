@@ -15,3 +15,4 @@ MonoBehaviour:
   <Spells>k__BackingField:
   - {fileID: 11400000, guid: 6b3a84431820dad4789a71cca2896e33, type: 2}
   - {fileID: 11400000, guid: f6611f31b7d75154995e1aeb591be6d6, type: 2}
+  - {fileID: 11400000, guid: 6fb5803807d949c4687354484b613008, type: 2}

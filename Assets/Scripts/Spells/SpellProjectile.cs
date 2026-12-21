@@ -6,6 +6,7 @@ public class SpellProjectile : MonoBehaviour
     [SerializeField] private float _speed = 25f;
     [SerializeField] private float _lifetime = 3f;
     [SerializeField] protected float _damage = 10f;
+    [SerializeField] private float _upwardSpeed = 0f;
 
     protected virtual void OnImpact(Collider other)
     {
@@ -23,7 +24,7 @@ public class SpellProjectile : MonoBehaviour
     }
     void Start()
     {
-        _rigidbody.linearVelocity = transform.forward * _speed;
+        _rigidbody.linearVelocity = transform.forward * _speed + Vector3.up * _upwardSpeed;
         Destroy(gameObject, _lifetime);
     }
 

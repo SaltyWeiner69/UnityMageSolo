@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8727515118374351979}
   - component: {fileID: 5499463049646659189}
   - component: {fileID: 1360352937337123154}
+  - component: {fileID: 5275990750638385644}
   m_Layer: 6
   m_Name: TrainingDummy
   m_TagString: Untagged
@@ -148,6 +149,8 @@ MonoBehaviour:
   _deadColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _flashDuration: 0.1
   _destroyDelay: 1
+  _poison: {fileID: 5275990750638385644}
+  _poisonColor: {r: 0.3, g: 0.9, b: 0.3, a: 1}
 --- !u!114 &1360352937337123154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,3 +165,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCorpse
   _health: {fileID: 8727515118374351979}
   _collider: {fileID: 4007959345305868193}
+--- !u!114 &5275990750638385644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2694505805056736632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8410a1700953779419795b4a2aa6eeda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoisonStatus
+  _health: {fileID: 8727515118374351979}
