@@ -156,8 +156,14 @@ MonoBehaviour:
   _speed: 25
   _lifetime: 3
   _damage: 15
-  _radius: 3
+  _upwardSpeed: 0
+  _radius: 4.5
   _damageMask:
     serializedVersion: 2
     m_Bits: 64
   _explosionEffect: {fileID: 5550966380034061258, guid: 7d1c49aab76995c4c92c1cffb4bd68a6, type: 3}
+  _knockbackMask:
+    serializedVersion: 2
+    m_Bits: 128
+  _knockbackRadius: 2.5
+  _knockbackForce: 16.5

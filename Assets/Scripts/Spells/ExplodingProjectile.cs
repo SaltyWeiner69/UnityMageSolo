@@ -1,3 +1,4 @@
+using Mono.Cecil;
 using UnityEngine;
 
 public class ExplodingProjectile : SpellProjectile
@@ -5,6 +6,10 @@ public class ExplodingProjectile : SpellProjectile
     [SerializeField] private float _radius = 3f;
     [SerializeField] private LayerMask _damageMask;
     [SerializeField] private GameObject _explosionEffect;
+    [SerializeField] private LayerMask _knockbackMask;
+    [SerializeField] private float _knockbackRadius = 2.5f;
+    [SerializeField] private float _knockbackForce = 11f;
+
     protected virtual void AffectTarget(Health health)
     {
         health.TakeDamage(_damage);
@@ -18,6 +23,14 @@ public class ExplodingProjectile : SpellProjectile
             if (hit.TryGetComponent(out Health health))
             {
                 AffectTarget(health);
+            }
+        }
+        Collider[] pushed = Physics.OverlapSphere(transform.position, _knockbackRadius, _knockbackMask, QueryTriggerInteraction.Ignore);
+        foreach (Collider hit in pushed)
+        {
+            if (hit.TryGetComponent(out IKnockbackable target))
+            {
+                target.ApplyKnockback((hit.bounds.center - transform.position).normalized * _knockbackForce);
             }
         }
     }

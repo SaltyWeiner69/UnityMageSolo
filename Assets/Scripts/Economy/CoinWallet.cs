@@ -5,6 +5,7 @@ public class CoinWallet : MonoBehaviour
 {
     [SerializeField] WaveManager _waveManager;
     [SerializeField] int _coinsPerWave = 1;
+    [SerializeField] int _wavesPerBonus = 3;
     public int Coins { get; private set; }
     public event Action<int> CoinsChanged;
     private void SaveCoins()
@@ -39,7 +40,7 @@ public class CoinWallet : MonoBehaviour
 
     private void OnWaveCleared(int wave)
     {
-        Add(_coinsPerWave);
+        Add(_coinsPerWave + (wave - 1) / _wavesPerBonus);
     }
 
     private void Awake()
