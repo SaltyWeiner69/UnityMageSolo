@@ -60,7 +60,7 @@ public class WaveHUD : MonoBehaviour
     {
         if (_waveManager.State == WaveState.Break)
         {
-            _breakText.text = $"Next wave in { Mathf.CeilToInt(_waveManager.BreakTimeLeft)}";
+            _breakText.text = $"Press Esc to Shop! Next round in {Mathf.CeilToInt(_waveManager.BreakTimeLeft)}";
         }
         if (_bannerTimeLeft > 0f)
         {

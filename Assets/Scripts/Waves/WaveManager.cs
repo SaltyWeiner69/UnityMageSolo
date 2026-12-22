@@ -60,7 +60,7 @@ public class WaveManager : MonoBehaviour
     }
     private void SpawnOne()
     {
-        Health enemyHealth = _spawner.SpawnEnemy();
+        Health enemyHealth = _spawner.SpawnEnemy(CurrentWave);
         enemyHealth.Died += OnEnemyDied;
         _enemiesLeftToSpawn--;
         EnemiesAlive++;

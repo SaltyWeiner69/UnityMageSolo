@@ -9,6 +9,7 @@ public class PlayerCaster : MonoBehaviour
     private int _index;
     public SpellData CurrentSpell { get; private set; }
     public event Action<SpellData> SelectedChanged;
+    public event Action<SpellData> SpellCast;
     [SerializeField] private Transform _firePoint;
     [SerializeField] private Transform _cameraTransform;
     [SerializeField] private float _maxAimDistance = 100f;
@@ -62,6 +63,7 @@ public class PlayerCaster : MonoBehaviour
 
             Instantiate(CurrentSpell.Prefab, _firePoint.position, aimRotation);
             _nextCastTimes[CurrentSpell] = Time.time + CurrentSpell.Cooldown;
+            SpellCast?.Invoke(CurrentSpell);
         }
     }
 

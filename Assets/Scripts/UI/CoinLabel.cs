@@ -14,6 +14,7 @@ public class CoinLabel : MonoBehaviour
     private void OnEnable()
     {
         _wallet.CoinsChanged += OnCoinsChanged;
+        OnCoinsChanged(_wallet.Coins);
     }
 
     private void OnDisable()

@@ -17,3 +17,4 @@ MonoBehaviour:
   <Price>k__BackingField: 5
   <Cooldown>k__BackingField: 1.6
   <Prefab>k__BackingField: {fileID: -2790594505750403043, guid: 7147dfbb8f59d884c88bfec84119b075, type: 3}
+  <GlowColor>k__BackingField: {r: 1, g: 0.45, b: 0.08, a: 1}
