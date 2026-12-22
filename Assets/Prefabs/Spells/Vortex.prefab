@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 2411587776183272751}
   - component: {fileID: 7525885244863328451}
   - component: {fileID: 4357091207093037186}
-  - component: {fileID: 6920809326950060159}
   m_Layer: 0
   m_Name: VortexFX
   m_TagString: Untagged
@@ -49,7 +48,7 @@ ParticleSystem:
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
-  looping: 1
+  looping: 0
   prewarm: 0
   playOnAwake: 1
   useUnscaledTime: 0
@@ -170,7 +169,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 4
+      scalar: 6
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -288,8 +287,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.7
-      minScalar: 0.3
+      scalar: 1.05
+      minScalar: 0.45
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -752,7 +751,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 0.4
+      value: 0.6
       mode: 0
       spread: 0
       speed:
@@ -871,7 +870,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 120
+      scalar: 180
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -1973,7 +1972,7 @@ ParticleSystem:
     radial:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.5
+      scalar: 0.75
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -4837,24 +4836,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
---- !u!114 &6920809326950060159
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2976102107897305766}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1d9a8ddd59181a44b5613e50bb3f3a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WhirlwindVortex
-  _radius: 6
-  _duration: 30
-  _pullSpeed: 6
-  _enemyMask:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!1 &3552725528118167551
 GameObject:
   m_ObjectHideFlags: 0
@@ -4866,7 +4847,6 @@ GameObject:
   - component: {fileID: 5944696104885038532}
   - component: {fileID: 3659294461562345653}
   - component: {fileID: 7045177633713508938}
-  - component: {fileID: 7844129302705287380}
   m_Layer: 0
   m_Name: GroundSwirl
   m_TagString: Untagged
@@ -4904,7 +4884,7 @@ ParticleSystem:
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
-  looping: 1
+  looping: 0
   prewarm: 0
   playOnAwake: 1
   useUnscaledTime: 0
@@ -5143,8 +5123,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.6
-      minScalar: 0.3
+      scalar: 0.9
+      minScalar: 0.45
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -5607,7 +5587,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 5
+      value: 7.5
       mode: 0
       spread: 0
       speed:
@@ -5726,7 +5706,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 25
+      scalar: 38
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -6828,7 +6808,7 @@ ParticleSystem:
     radial:
       serializedVersion: 2
       minMaxState: 0
-      scalar: -4
+      scalar: -6
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -9692,24 +9672,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
---- !u!114 &7844129302705287380
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3552725528118167551}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1d9a8ddd59181a44b5613e50bb3f3a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WhirlwindVortex
-  _radius: 6
-  _duration: 30
-  _pullSpeed: 6
-  _enemyMask:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!1 &6436227144101885246
 GameObject:
   m_ObjectHideFlags: 0
@@ -9756,9 +9718,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1d9a8ddd59181a44b5613e50bb3f3a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WhirlwindVortex
-  _radius: 6
+  _radius: 9
   _duration: 3
-  _pullSpeed: 6
+  _fadeTime: 1.2
+  _pullSpeed: 18
   _enemyMask:
     serializedVersion: 2
     m_Bits: 64

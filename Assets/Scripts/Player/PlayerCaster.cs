@@ -13,8 +13,8 @@ public class PlayerCaster : MonoBehaviour
     [SerializeField] private Transform _cameraTransform;
     [SerializeField] private float _maxAimDistance = 100f;
     private InputSystem_Actions _actions;
-    private float _nextCastTime;
-    private float _cooldownDuration;
+    private readonly Dictionary<SpellData, float> _nextCastTimes = new Dictionary<SpellData, float>();
+    private float NextCastTime => CurrentSpell != null && _nextCastTimes.TryGetValue(CurrentSpell, out float time) ? time : 0f;
 
 
     private void Awake()
@@ -39,7 +39,7 @@ public class PlayerCaster : MonoBehaviour
         _inventory.OwnedChanged -= OnOwnedChanged;
     }
 
-    public float CooldownProgress => _cooldownDuration <= 0f ? 1f : Mathf.Clamp01(1f - (_nextCastTime - Time.time) / _cooldownDuration);
+    public float CooldownProgress => CurrentSpell == null || CurrentSpell.Cooldown <= 0f ? 1f : Mathf.Clamp01(1f - (NextCastTime - Time.time) / CurrentSpell.Cooldown);
 
     void Update()
     {
@@ -52,7 +52,7 @@ public class PlayerCaster : MonoBehaviour
         if (scroll > 0f) Select((_index + 1) % count);
         if (scroll < 0f) Select((_index - 1 + count) % count);
 
-        if (_actions.Player.Attack.IsPressed() && Time.time >= _nextCastTime){
+        if (_actions.Player.Attack.IsPressed() && Time.time >= NextCastTime){
             Vector3 aimPoint = _cameraTransform.position + _cameraTransform.forward * _maxAimDistance;
             if (Physics.Raycast(_cameraTransform.position, _cameraTransform.forward, out RaycastHit hit, _maxAimDistance, ~0, QueryTriggerInteraction.Ignore))
             {
@@ -61,8 +61,7 @@ public class PlayerCaster : MonoBehaviour
             Quaternion aimRotation = Quaternion.LookRotation(aimPoint - _firePoint.position);
 
             Instantiate(CurrentSpell.Prefab, _firePoint.position, aimRotation);
-            _nextCastTime = Time.time + CurrentSpell.Cooldown;
-            _cooldownDuration = CurrentSpell.Cooldown;
+            _nextCastTimes[CurrentSpell] = Time.time + CurrentSpell.Cooldown;
         }
     }
 
