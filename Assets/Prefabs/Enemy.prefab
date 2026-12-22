@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: -5723827270142138090}
   - component: {fileID: 4227691920252902612}
   - component: {fileID: 51739574961463100}
+  - component: {fileID: 3205102346857037953}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Untagged
@@ -252,6 +253,20 @@ MonoBehaviour:
   _frozenDuration: 2
   _decayPerSecond: 0.5
   _decayDelay: 0.5
+--- !u!114 &3205102346857037953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 697057846929896032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7651cb05a3ebcf74abf2b33c1045bd78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPull
+  _agent: {fileID: 4330571925705210111}
+  _health: {fileID: 6765871787394740872}
 --- !u!1 &852979589299585124
 GameObject:
   m_ObjectHideFlags: 0
@@ -361,3 +376,4 @@ MonoBehaviour:
   _minAlpha: 0.1
   _maxAlpha: 0.35
   _frozenAlpha: 0.55
+  _frozenColor: {r: 0.9, g: 0.97, b: 1, a: 1}
