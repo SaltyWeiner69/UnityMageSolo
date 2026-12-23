@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class SpellBookVisuals : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class SpellBookVisuals : MonoBehaviour
     [SerializeField] private float _kickDuration = 0.3f;
     [SerializeField] private float _fullKickCooldown = 0.4f;
     [SerializeField] private float _glowIntensity = 0.015f;
+
+    [SerializeField] private UnityEvent _onPageTurned;
 
     private SkinnedMeshRenderer _page;
     private SpellData _lastSpell;
@@ -51,6 +54,7 @@ public class SpellBookVisuals : MonoBehaviour
         {
             _turnProgress = 0f;
             _page.enabled = true;
+            _onPageTurned.Invoke();
         }
         _lastSpell = spell;
     }

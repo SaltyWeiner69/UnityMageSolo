@@ -6,6 +6,7 @@ public class Health : MonoBehaviour
 {
     [SerializeField] private float _maxHealth = 30f;
     [SerializeField] private UnityEvent _onDamaged;
+    [SerializeField] private UnityEvent _onDied;
     public float CurrentHealth { get; private set; } //c++ getter basically
     public float MaxHealth => _maxHealth;
     public bool IsDead => CurrentHealth <= 0f; //ok its kinda advanced how i wrote it cause im trying it out, but is dead is true when currenthealth at or below 0
@@ -28,6 +29,7 @@ public class Health : MonoBehaviour
         if (IsDead)
         {
             Died?.Invoke();
+            _onDied.Invoke();
         }
     }
 }
